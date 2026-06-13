@@ -1,0 +1,1589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReliefLink - Disaster Relief Coordination</title>
+    <meta
+      name="description"
+      content="ReliefLink helps NGOs coordinate flood relief, track aid distribution, and eliminate duplicate deliveries across affected villages."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-base: #0b0f1a;
+        --bg-surface: #111827;
+        --bg-card: #161d2e;
+        --bg-card-hover: #1c2540;
+        --border: #1f2d45;
+        --border-glow: #2563eb44;
+        --text-primary: #f0f4ff;
+        --text-secondary: #8fa3c8;
+        --text-muted: #4a5a78;
+        --accent-blue: #3b82f6;
+        --accent-blue-glow: #3b82f640;
+        --red: #ef4444;
+        --red-bg: #ef444418;
+        --yellow: #f59e0b;
+        --yellow-bg: #f59e0b18;
+        --green: #22c55e;
+        --green-bg: #22c55e18;
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+        --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+        --font: "Inter", system-ui, sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg-base);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(11, 15, 26, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 2rem;
+      }
+      .header-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #3b82f6, #14b8a6);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .logo-text {
+        font-size: 1.25rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #3b82f6, #14b8a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.5px;
+      }
+      .logo-sub {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        margin-top: 1px;
+      }
+      .header-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: var(--green-bg);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        color: var(--green);
+        font-weight: 500;
+      }
+      .pulse-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.7);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+      }
+      .page-header {
+        margin-bottom: 2.5rem;
+      }
+      .page-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.4rem;
+      }
+      .page-title span {
+        background: linear-gradient(90deg, #3b82f6, #14b8a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .page-subtitle {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+      @media (max-width: 1024px) {
+        .analytics-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .analytics-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .analytics-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .analytics-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(
+          --card-accent,
+          linear-gradient(90deg, #3b82f6, #14b8a6)
+        );
+      }
+      .analytics-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-glow);
+      }
+      .analytics-card:nth-child(1) {
+        --card-accent: linear-gradient(90deg, #3b82f6, #60a5fa);
+      }
+      .analytics-card:nth-child(2) {
+        --card-accent: linear-gradient(90deg, #22c55e, #4ade80);
+      }
+      .analytics-card:nth-child(3) {
+        --card-accent: linear-gradient(90deg, #f59e0b, #fbbf24);
+      }
+      .analytics-card:nth-child(4) {
+        --card-accent: linear-gradient(90deg, #8b5cf6, #a78bfa);
+      }
+      .card-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+      .analytics-card:nth-child(1) .card-icon {
+        background: rgba(59, 130, 246, 0.15);
+      }
+      .analytics-card:nth-child(2) .card-icon {
+        background: rgba(34, 197, 94, 0.15);
+      }
+      .analytics-card:nth-child(3) .card-icon {
+        background: rgba(245, 158, 11, 0.15);
+      }
+      .analytics-card:nth-child(4) .card-icon {
+        background: rgba(139, 92, 246, 0.15);
+      }
+      .card-value {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1;
+        margin-bottom: 0.35rem;
+      }
+      .analytics-card:nth-child(1) .card-value {
+        color: #60a5fa;
+      }
+      .analytics-card:nth-child(2) .card-value {
+        color: #4ade80;
+      }
+      .analytics-card:nth-child(3) .card-value {
+        color: #fbbf24;
+      }
+      .analytics-card:nth-child(4) .card-value {
+        color: #a78bfa;
+      }
+      .card-label {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .content-grid {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      @media (max-width: 1100px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .forms-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+      }
+      .card-header {
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .card-header-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--accent-blue-glow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+      .card-header-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .card-header-sub {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 1px;
+      }
+      .card-body {
+        padding: 1.5rem;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.4rem;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-family: var(--font);
+        font-size: 0.88rem;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 3px var(--accent-blue-glow);
+      }
+      select option {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+      }
+      input::placeholder {
+        color: var(--text-muted);
+      }
+      .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: border-color 0.2s;
+        user-select: none;
+      }
+      .checkbox-item:hover {
+        border-color: var(--accent-blue);
+      }
+      .checkbox-item input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent-blue);
+        cursor: pointer;
+      }
+      .checkbox-item span {
+        font-size: 0.85rem;
+        color: var(--text-primary);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        width: 100%;
+        margin-top: 1.25rem;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+      }
+      .btn-teal {
+        background: linear-gradient(135deg, #0d9488, #14b8a6);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(13, 148, 136, 0.35);
+      }
+      .btn-teal:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(13, 148, 136, 0.45);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      .badge-red {
+        background: var(--red-bg);
+        color: var(--red);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+      }
+      .badge-yellow {
+        background: var(--yellow-bg);
+        color: var(--yellow);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+      }
+      .badge-green {
+        background: var(--green-bg);
+        color: var(--green);
+        border: 1px solid rgba(34, 197, 94, 0.25);
+      }
+      .badge-red .badge-dot {
+        background: var(--red);
+      }
+      .badge-yellow .badge-dot {
+        background: var(--yellow);
+      }
+      .badge-green .badge-dot {
+        background: var(--green);
+      }
+      .priority-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .priority-critical {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+      .priority-high {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+      .priority-medium {
+        background: rgba(59, 130, 246, 0.2);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+      .priority-low {
+        background: rgba(34, 197, 94, 0.2);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.3);
+      }
+      .table-toolbar {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .table-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        flex: 1;
+        max-width: 260px;
+      }
+      .table-search input {
+        border: none;
+        background: transparent;
+        padding: 0;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        outline: none;
+        width: 100%;
+        box-shadow: none;
+      }
+      .search-icon {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+      .table-count {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      thead tr {
+        background: var(--bg-surface);
+      }
+      thead th {
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      tbody tr {
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+      }
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: var(--bg-card-hover);
+      }
+      tbody td {
+        padding: 14px 16px;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        vertical-align: middle;
+      }
+      .village-name {
+        font-weight: 600;
+      }
+      .village-name small {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        font-weight: 400;
+        margin-top: 2px;
+      }
+      .pop-number {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .score-val {
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+      }
+      .empty-state {
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+      .empty-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.4;
+      }
+      .empty-state h3 {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.4rem;
+      }
+      .empty-state p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      #toast-container {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        pointer-events: none;
+      }
+      .toast {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        animation: slideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        pointer-events: all;
+        min-width: 260px;
+        max-width: 360px;
+      }
+      .toast.fade-out {
+        animation: fadeOut 0.3s ease forwards;
+      }
+      .toast-icon {
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .toast-msg {
+        flex: 1;
+        font-weight: 500;
+      }
+      .toast-success {
+        border-color: rgba(34, 197, 94, 0.4);
+      }
+      .toast-error {
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+      .toast-info {
+        border-color: rgba(59, 130, 246, 0.4);
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+      }
+      #loading-overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-base);
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        transition: opacity 0.4s;
+      }
+      #loading-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .spinner {
+        width: 44px;
+        height: 44px;
+        border: 3px solid var(--border);
+        border-top-color: var(--accent-blue);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-text {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+      #config-banner {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(8px);
+        z-index: 9997;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      #config-banner.hidden {
+        display: none;
+      }
+      .config-modal {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 2.5rem;
+        max-width: 580px;
+        width: 100%;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      }
+      .config-modal h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(90deg, #3b82f6, #14b8a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .config-modal p {
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+      .config-modal ol {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        line-height: 1.8;
+        padding-left: 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+      .config-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .config-field-full {
+        grid-column: 1 / -1;
+      }
+      .btn-connect {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #2563eb, #14b8a6);
+        border: none;
+        border-radius: var(--radius-sm);
+        color: #fff;
+        font-family: var(--font);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .btn-connect:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+      .config-note {
+        margin-top: 1rem;
+        padding: 10px 14px;
+        background: rgba(59, 130, 246, 0.08);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: var(--radius-sm);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      @media (max-width: 768px) {
+        main {
+          padding: 1.5rem 1rem;
+        }
+        .page-title {
+          font-size: 1.5rem;
+        }
+        header {
+          padding: 0 1rem;
+        }
+        .table-toolbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .table-search {
+          max-width: 100%;
+        }
+        .config-fields {
+          grid-template-columns: 1fr;
+        }
+        .config-field-full {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+      <p class="loading-text">Connecting to ReliefLink...</p>
+    </div>
+
+    <div id="config-banner">
+      <div class="config-modal">
+        <h2>&#128279; Connect Firebase</h2>
+        <p>
+          ReliefLink stores village data in Firebase Firestore for real-time
+          sync across all NGO teams. Enter your Firebase project credentials
+          below, or click Connect with empty fields to use the offline demo
+          mode.
+        </p>
+        <ol>
+          <li>
+            Go to <strong>console.firebase.google.com</strong> and create or
+            open your project
+          </li>
+          <li>
+            Enable <strong>Firestore Database</strong> (start in test mode for
+            quick setup)
+          </li>
+          <li>
+            Navigate to
+            <em>Project Settings &#8594; Your Apps &#8594; Web App</em> and copy
+            the SDK config
+          </li>
+          <li>Paste the values below and click Connect</li>
+        </ol>
+        <div class="config-fields">
+          <div class="form-group">
+            <label for="cfg-apiKey">API Key</label>
+            <input type="text" id="cfg-apiKey" placeholder="AIzaSy..." />
+          </div>
+          <div class="form-group">
+            <label for="cfg-projectId">Project ID</label>
+            <input type="text" id="cfg-projectId" placeholder="my-relief-app" />
+          </div>
+          <div class="form-group config-field-full">
+            <label for="cfg-authDomain">Auth Domain</label>
+            <input
+              type="text"
+              id="cfg-authDomain"
+              placeholder="my-relief-app.firebaseapp.com"
+            />
+          </div>
+          <div class="form-group config-field-full">
+            <label for="cfg-storageBucket">Storage Bucket</label>
+            <input
+              type="text"
+              id="cfg-storageBucket"
+              placeholder="my-relief-app.appspot.com"
+            />
+          </div>
+          <div class="form-group">
+            <label for="cfg-msgSenderId">Messaging Sender ID</label>
+            <input type="text" id="cfg-msgSenderId" placeholder="123456789" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-appId">App ID</label>
+            <input type="text" id="cfg-appId" placeholder="1:123:web:abc..." />
+          </div>
+        </div>
+        <button class="btn-connect" id="btn-connect">
+          &#9889; Connect &amp; Launch ReliefLink
+        </button>
+        <div class="config-note">
+          &#128161; <strong>Demo mode:</strong> Leave all fields empty and click
+          Connect to run in local offline mode. Village data will not persist
+          after page reload.
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">&#128680;</div>
+          <div>
+            <div class="logo-text">ReliefLink</div>
+            <div class="logo-sub">Flood Relief Coordination</div>
+          </div>
+        </div>
+        <div class="header-badge">
+          <div class="pulse-dot"></div>
+          Live Sync Active
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <h1 class="page-title">Aid <span>Operations Dashboard</span></h1>
+        <p class="page-subtitle">
+          Real-time coordination across all affected villages &middot; Ranked by
+          priority score (Population &times; Unmet Needs)
+        </p>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="card-icon">&#127968;</div>
+          <div class="card-value" id="stat-total">0</div>
+          <div class="card-label">Total Villages</div>
+        </div>
+        <div class="analytics-card">
+          <div class="card-icon">&#9989;</div>
+          <div class="card-value" id="stat-served">0</div>
+          <div class="card-label">Fully Served</div>
+        </div>
+        <div class="analytics-card">
+          <div class="card-icon">&#9888;&#65039;</div>
+          <div class="card-value" id="stat-pending">0</div>
+          <div class="card-label">Villages Pending</div>
+        </div>
+        <div class="analytics-card">
+          <div class="card-icon">&#128101;</div>
+          <div class="card-value" id="stat-population">0</div>
+          <div class="card-label">Total Population Affected</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="forms-panel">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-icon">&#10133;</div>
+              <div>
+                <div class="card-header-title">Register Village</div>
+                <div class="card-header-sub">Add a new affected village</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="add-village-form" autocomplete="off">
+                <div class="form-group">
+                  <label for="village-name">Village Name</label>
+                  <input
+                    type="text"
+                    id="village-name"
+                    placeholder="e.g. Rampur Village"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="village-population">Population</label>
+                  <input
+                    type="number"
+                    id="village-population"
+                    placeholder="e.g. 1200"
+                    min="1"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Needs Required</label>
+                  <div class="checkbox-group">
+                    <label class="checkbox-item" for="need-food">
+                      <input type="checkbox" id="need-food" checked />
+                      <span>&#127857; Food Required</span>
+                    </label>
+                    <label class="checkbox-item" for="need-medicine">
+                      <input type="checkbox" id="need-medicine" checked />
+                      <span>&#128138; Medicine Required</span>
+                    </label>
+                    <label class="checkbox-item" for="need-shelter">
+                      <input type="checkbox" id="need-shelter" checked />
+                      <span>&#127968; Shelter Required</span>
+                    </label>
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  id="btn-add-village"
+                >
+                  &#10133; Register Village
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-icon">&#128230;</div>
+              <div>
+                <div class="card-header-title">Log Aid Delivery</div>
+                <div class="card-header-sub">
+                  Update delivery status for a village
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="update-delivery-form" autocomplete="off">
+                <div class="form-group">
+                  <label for="delivery-village">Select Village</label>
+                  <select id="delivery-village" required>
+                    <option value="" disabled selected>
+                      -- Choose Village --
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Aid Delivered</label>
+                  <div class="checkbox-group">
+                    <label class="checkbox-item" for="del-food">
+                      <input type="checkbox" id="del-food" />
+                      <span>&#127857; Food Delivered</span>
+                    </label>
+                    <label class="checkbox-item" for="del-medicine">
+                      <input type="checkbox" id="del-medicine" />
+                      <span>&#128138; Medicine Delivered</span>
+                    </label>
+                    <label class="checkbox-item" for="del-shelter">
+                      <input type="checkbox" id="del-shelter" />
+                      <span>&#127968; Shelter Delivered</span>
+                    </label>
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-teal"
+                  id="btn-update-delivery"
+                >
+                  &#128230; Log Delivery
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-icon">&#128506;</div>
+            <div>
+              <div class="card-header-title">Village Status Board</div>
+              <div class="card-header-sub">
+                Ranked by priority score &mdash; highest need at the top
+              </div>
+            </div>
+          </div>
+          <div class="table-toolbar">
+            <div class="table-search">
+              <span class="search-icon">&#128269;</span>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search villages..."
+              />
+            </div>
+            <span class="table-count" id="table-count">0 villages</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Village</th>
+                  <th>Population</th>
+                  <th>Food</th>
+                  <th>Medicine</th>
+                  <th>Shelter</th>
+                  <th>Priority</th>
+                  <th>Score</th>
+                  <th>Overall</th>
+                </tr>
+              </thead>
+              <tbody id="village-table-body"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon">&#127968;</div>
+              <h3>No villages registered yet</h3>
+              <p>
+                Use the <strong>Register Village</strong> form on the left to
+                add affected areas to the system.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+    <script>
+      "use strict";
+
+      /* ---- State ---- */
+      var villages = [];
+      var db = null;
+      var unsubFirestore = null;
+      var COLL = "villages";
+      var demoStore = [];
+      var demoCounter = 0;
+
+      /* ---- Utilities ---- */
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg, type) {
+        type = type || "info";
+        var icons = {
+          success: "&#9989;",
+          error: "&#10060;",
+          info: "&#8505;&#65039;",
+        };
+        var c = document.getElementById("toast-container");
+        var t = document.createElement("div");
+        t.className = "toast toast-" + type;
+        t.innerHTML =
+          '<span class="toast-icon">' +
+          icons[type] +
+          '</span><span class="toast-msg">' +
+          msg +
+          "</span>";
+        c.appendChild(t);
+        setTimeout(function () {
+          t.classList.add("fade-out");
+          t.addEventListener("animationend", function () {
+            if (t.parentNode) t.parentNode.removeChild(t);
+          });
+        }, 3500);
+      }
+
+      /* ---- Status Logic ---- */
+      function getItemStatus(required, delivered) {
+        if (!required) return "na";
+        return delivered ? "green" : "red";
+      }
+
+      function getOverallStatus(v) {
+        var statuses = [
+          getItemStatus(v.foodRequired, v.foodDelivered),
+          getItemStatus(v.medicineRequired, v.medicineDelivered),
+          getItemStatus(v.shelterRequired, v.shelterDelivered),
+        ].filter(function (s) {
+          return s !== "na";
+        });
+        if (statuses.length === 0) return "green";
+        var reds = statuses.filter(function (s) {
+          return s === "red";
+        }).length;
+        if (reds === 0) return "green";
+        if (reds === statuses.length) return "red";
+        return "yellow";
+      }
+
+      /* ---- Priority Score ---- */
+      function calcPriority(v) {
+        var unmet = 0;
+        if (v.foodRequired && !v.foodDelivered) unmet++;
+        if (v.medicineRequired && !v.medicineDelivered) unmet++;
+        if (v.shelterRequired && !v.shelterDelivered) unmet++;
+        return (v.population || 0) * unmet;
+      }
+
+      function getPriorityLabel(score, maxScore) {
+        if (score === 0) return { label: "SERVED", cls: "priority-low" };
+        var ratio = maxScore > 0 ? score / maxScore : 0;
+        if (ratio >= 0.75)
+          return { label: "CRITICAL", cls: "priority-critical" };
+        if (ratio >= 0.4) return { label: "HIGH", cls: "priority-high" };
+        return { label: "MEDIUM", cls: "priority-medium" };
+      }
+
+      /* ---- Badge Builders ---- */
+      function statusBadge(required, delivered) {
+        var s = getItemStatus(required, delivered);
+        if (s === "na")
+          return '<span class="badge badge-green"><span class="badge-dot"></span>N/A</span>';
+        if (s === "green")
+          return '<span class="badge badge-green"><span class="badge-dot"></span>Delivered</span>';
+        return '<span class="badge badge-red"><span class="badge-dot"></span>Pending</span>';
+      }
+
+      function overallBadge(status) {
+        if (status === "green")
+          return '<span class="badge badge-green"><span class="badge-dot"></span>Fully Served</span>';
+        if (status === "yellow")
+          return '<span class="badge badge-yellow"><span class="badge-dot"></span>Partial</span>';
+        return '<span class="badge badge-red"><span class="badge-dot"></span>Not Served</span>';
+      }
+
+      /* ---- Render Table ---- */
+      function renderTable(filter) {
+        filter = (filter || "").trim().toLowerCase();
+        var filtered = villages.filter(function (v) {
+          return v.name.toLowerCase().indexOf(filter) !== -1;
+        });
+        var tbody = document.getElementById("village-table-body");
+        var empty = document.getElementById("empty-state");
+        var countEl = document.getElementById("table-count");
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = "";
+          empty.style.display = "block";
+          countEl.textContent =
+            villages.length === 0
+              ? "0 villages"
+              : "0 of " + villages.length + " villages";
+          return;
+        }
+
+        empty.style.display = "none";
+        countEl.textContent =
+          filtered.length +
+          " of " +
+          villages.length +
+          " village" +
+          (villages.length !== 1 ? "s" : "");
+
+        var scores = filtered.map(function (v) {
+          return v._score || 0;
+        });
+        var maxScore = scores.length > 0 ? Math.max.apply(null, scores) : 1;
+        if (maxScore === 0) maxScore = 1;
+
+        tbody.innerHTML = filtered
+          .map(function (v, i) {
+            var score = v._score || 0;
+            var pl = getPriorityLabel(score, maxScore);
+            var overall = getOverallStatus(v);
+            var shortId = v.id.length > 8 ? v.id.slice(0, 8) + "..." : v.id;
+            return (
+              "<tr>" +
+              "<td style='color:var(--text-muted);font-size:0.78rem;'>" +
+              (i + 1) +
+              "</td>" +
+              "<td><div class='village-name'>" +
+              esc(v.name) +
+              "<small>ID: " +
+              esc(shortId) +
+              "</small></div></td>" +
+              "<td><span class='pop-number'>" +
+              (v.population || 0).toLocaleString() +
+              "</span></td>" +
+              "<td>" +
+              statusBadge(v.foodRequired, v.foodDelivered) +
+              "</td>" +
+              "<td>" +
+              statusBadge(v.medicineRequired, v.medicineDelivered) +
+              "</td>" +
+              "<td>" +
+              statusBadge(v.shelterRequired, v.shelterDelivered) +
+              "</td>" +
+              "<td><span class='priority-badge " +
+              pl.cls +
+              "'>" +
+              pl.label +
+              "</span></td>" +
+              "<td><span class='score-val'>" +
+              score.toLocaleString() +
+              "</span></td>" +
+              "<td>" +
+              overallBadge(overall) +
+              "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      /* ---- Analytics Cards ---- */
+      function updateAnalytics() {
+        var total = villages.length;
+        var served = villages.filter(function (v) {
+          return getOverallStatus(v) === "green";
+        }).length;
+        var pending = villages.filter(function (v) {
+          return getOverallStatus(v) !== "green";
+        }).length;
+        var pop = villages.reduce(function (s, v) {
+          return s + (v.population || 0);
+        }, 0);
+        document.getElementById("stat-total").textContent =
+          total.toLocaleString();
+        document.getElementById("stat-served").textContent =
+          served.toLocaleString();
+        document.getElementById("stat-pending").textContent =
+          pending.toLocaleString();
+        document.getElementById("stat-population").textContent =
+          pop >= 1000 ? (pop / 1000).toFixed(1) + "K" : pop.toLocaleString();
+      }
+
+      /* ---- Delivery Select ---- */
+      function updateDeliverySelect() {
+        var sel = document.getElementById("delivery-village");
+        var prev = sel.value;
+        sel.innerHTML =
+          '<option value="" disabled selected>-- Choose Village --</option>';
+        villages.forEach(function (v) {
+          var o = document.createElement("option");
+          o.value = v.id;
+          o.textContent =
+            v.name + " (Pop: " + (v.population || 0).toLocaleString() + ")";
+          sel.appendChild(o);
+        });
+        if (prev) sel.value = prev;
+      }
+
+      /* ---- Process & Sort ---- */
+      function processVillages(rawList) {
+        villages = rawList
+          .map(function (v) {
+            return Object.assign({}, v, { _score: calcPriority(v) });
+          })
+          .sort(function (a, b) {
+            return b._score - a._score;
+          });
+        updateAnalytics();
+        updateDeliverySelect();
+        renderTable(document.getElementById("search-input").value);
+      }
+
+      /* ---- Firestore Listener ---- */
+      function startFirestoreListener() {
+        if (!db) return;
+        if (unsubFirestore) unsubFirestore();
+        unsubFirestore = db.collection(COLL).onSnapshot(
+          function (snapshot) {
+            var raw = [];
+            snapshot.forEach(function (doc) {
+              raw.push(Object.assign({ id: doc.id }, doc.data()));
+            });
+            processVillages(raw);
+          },
+          function (err) {
+            console.error("Firestore error:", err);
+            showToast("Firestore sync error. Check console.", "error");
+          },
+        );
+      }
+
+      /* ---- Demo Mode ---- */
+      function demoAdd(data) {
+        var id = "demo_" + ++demoCounter;
+        demoStore.push(Object.assign({ id: id }, data));
+        processVillages(demoStore.slice());
+        return id;
+      }
+
+      function demoUpdate(id, updates) {
+        var idx = -1;
+        for (var i = 0; i < demoStore.length; i++) {
+          if (demoStore[i].id === id) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx !== -1) {
+          Object.assign(demoStore[idx], updates);
+          processVillages(demoStore.slice());
+        }
+      }
+
+      /* ---- Add Village Form ---- */
+      document
+        .getElementById("add-village-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          var btn = document.getElementById("btn-add-village");
+          btn.disabled = true;
+          btn.textContent = "Saving...";
+
+          var name = document.getElementById("village-name").value.trim();
+          var pop = parseInt(
+            document.getElementById("village-population").value,
+            10,
+          );
+
+          if (!name || !pop || pop < 1) {
+            showToast("Please fill in all required fields.", "error");
+            btn.disabled = false;
+            btn.textContent = "Register Village";
+            return;
+          }
+
+          var data = {
+            name: name,
+            population: pop,
+            foodRequired: document.getElementById("need-food").checked,
+            medicineRequired: document.getElementById("need-medicine").checked,
+            shelterRequired: document.getElementById("need-shelter").checked,
+            foodDelivered: false,
+            medicineDelivered: false,
+            shelterDelivered: false,
+            createdAt: new Date().toISOString(),
+          };
+
+          function done() {
+            btn.disabled = false;
+            btn.innerHTML = "&#10133; Register Village";
+          }
+
+          function resetForm() {
+            document.getElementById("add-village-form").reset();
+            document.getElementById("need-food").checked = true;
+            document.getElementById("need-medicine").checked = true;
+            document.getElementById("need-shelter").checked = true;
+          }
+
+          if (db) {
+            db.collection(COLL)
+              .add(data)
+              .then(function () {
+                showToast('"' + name + '" registered successfully!', "success");
+                resetForm();
+                done();
+              })
+              .catch(function (err) {
+                console.error(err);
+                showToast("Failed to save village. Check console.", "error");
+                done();
+              });
+          } else {
+            demoAdd(data);
+            showToast('"' + name + '" registered (demo mode)!', "success");
+            resetForm();
+            done();
+          }
+        });
+
+      /* ---- Update Delivery Form ---- */
+      document
+        .getElementById("update-delivery-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          var btn = document.getElementById("btn-update-delivery");
+          btn.disabled = true;
+          btn.textContent = "Updating...";
+
+          var vid = document.getElementById("delivery-village").value;
+          if (!vid) {
+            showToast("Please select a village.", "error");
+            btn.disabled = false;
+            btn.innerHTML = "&#128230; Log Delivery";
+            return;
+          }
+
+          var updates = {
+            foodDelivered: document.getElementById("del-food").checked,
+            medicineDelivered: document.getElementById("del-medicine").checked,
+            shelterDelivered: document.getElementById("del-shelter").checked,
+          };
+
+          var found = null;
+          for (var i = 0; i < villages.length; i++) {
+            if (villages[i].id === vid) {
+              found = villages[i];
+              break;
+            }
+          }
+          var vname = found ? found.name : "village";
+
+          function done() {
+            btn.disabled = false;
+            btn.innerHTML = "&#128230; Log Delivery";
+          }
+
+          if (db) {
+            db.collection(COLL)
+              .doc(vid)
+              .update(updates)
+              .then(function () {
+                showToast('Delivery logged for "' + vname + '"!', "success");
+                document.getElementById("update-delivery-form").reset();
+                done();
+              })
+              .catch(function (err) {
+                console.error(err);
+                showToast("Failed to update delivery. Check console.", "error");
+                done();
+              });
+          } else {
+            demoUpdate(vid, updates);
+            showToast('Delivery logged for "' + vname + '" (demo)!', "success");
+            document.getElementById("update-delivery-form").reset();
+            done();
+          }
+        });
+
+      /* ---- Pre-fill delivery checkboxes on village select ---- */
+      document
+        .getElementById("delivery-village")
+        .addEventListener("change", function (e) {
+          var found = null;
+          for (var i = 0; i < villages.length; i++) {
+            if (villages[i].id === e.target.value) {
+              found = villages[i];
+              break;
+            }
+          }
+          if (!found) return;
+          document.getElementById("del-food").checked =
+            found.foodDelivered || false;
+          document.getElementById("del-medicine").checked =
+            found.medicineDelivered || false;
+          document.getElementById("del-shelter").checked =
+            found.shelterDelivered || false;
+        });
+
+      /* ---- Search ---- */
+      document
+        .getElementById("search-input")
+        .addEventListener("input", function (e) {
+          renderTable(e.target.value);
+        });
+
+      /* ---- Auto Firebase Init (credentials hardcoded) ---- */
+      var FIREBASE_CONFIG = {
+        apiKey: "AIzaSyC9tEkWTeaFAgo-Y3xKvCxvcQ1_BqGLa-A",
+        authDomain: "relieflink-f85e8.firebaseapp.com",
+        projectId: "relieflink-f85e8",
+        storageBucket: "relieflink-f85e8.firebasestorage.app",
+        messagingSenderId: "180850317959",
+        appId: "1:180850317959:web:59f421be1861d510387622",
+        measurementId: "G-F98QCP8ZJN",
+      };
+
+      /* ---- Boot: auto-connect on page load ---- */
+      window.addEventListener("DOMContentLoaded", function () {
+        /* Hide config modal and show loading spinner */
+        document.getElementById("config-banner").classList.add("hidden");
+        var ov = document.getElementById("loading-overlay");
+        ov.classList.remove("hidden");
+
+        setTimeout(function () {
+          ov.classList.add("hidden");
+          try {
+            if (!firebase.apps.length) {
+              firebase.initializeApp(FIREBASE_CONFIG);
+            }
+            db = firebase.firestore();
+            startFirestoreListener();
+            showToast(
+              "Connected to ReliefLink — Firebase Firestore live!",
+              "success",
+            );
+          } catch (err) {
+            console.error("Firebase init error:", err);
+            showToast("Firebase failed. Running in demo mode.", "info");
+            db = null;
+            processVillages([]);
+          }
+        }, 900);
+      });
+    </script>
+  </body>
+</html>
